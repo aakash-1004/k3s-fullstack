@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: express-frontend
+  template:
+    metadata:
+      labels:
+        app: express-frontend
+    spec:
+      containers:
+      - name: express-frontend
+        image: aakash0908/express-frontend:v1
+        ports:
+        - containerPort: 3000
+        env:
+        - name: FLASK_BACKEND
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: FLASK_BACKEND
